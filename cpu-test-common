@@ -1,0 +1,46 @@
+error_desc() {
+	echo
+	echo "Due to the above errors, compilation usually cannot succeed."
+	echo "This is not normal and indicates a hardware issue."
+	echo "Since I eliminated RAM, SSD and dGPU as potential sources of the problem"
+       	echo "the most likely culprit is the CPU."
+	echo
+	echo "Manually installing Microcode Update 0x130 reduces the errors, and allows"
+	echo "compilation to go further. But the errors still happen, indicating permanent"
+	echo "CPU damage."
+	echo
+	echo "The CPU is currently running on 0x120 microcode, you can install the 0x130"
+	echo "from desktop and retest to see the difference. (Requires disabling intel VT"
+	echo "in BIOS)"
+	echo
+	echo "Feel free to re-run the 'Compile GCC' shortcut from the desktop to repeat"
+	echo "a clean new run from scratch."
+	echo
+	echo "You could also put the SSD from my latop into a reference system that works"
+	echo "100% to see the difference. Ideally, not a system with Intel's 13/14th gen CPU..."
+}
+
+settitle() {
+	echo -ne "\e]0;$1\a"
+}
+
+ack_errors() {
+	# force ack to run as-if interactive for better readability
+	ack --color --break --flush --group --heading \
+	    -s \
+	    --ignore-dir=doc \
+	    --ignore-file=ext:texi,pod \
+	    --type-set log:match:/\.log$/ --log \
+	    "internal compiler error|signal terminated" "$@"
+}
+
+check_for_errors() {
+	ack_errors && error_desc || echo -e "\nNo errors found! (yet?)"
+}
+
+ncpus=$(cat /proc/cpuinfo | grep ^processor | wc -l)
+parallel=$((ncpus/2))
+
+make() {
+	command make -j$parallel "$@"
+}
