@@ -2,6 +2,7 @@
 
 - Download and install Cygwin (https://www.cygwin.com/install.html) into `C:\cygwin`
   - The defaut is `C:\cygwin64`, if you keep that path, you will need to update the Windows shortcuts
+  - Select additional packages for installation: gcc-g++, make, diffutils, bison, flex, tar, gzip, bzip2, xz and wget
 - Extract the scripts from this repository to `~/bin` (create this directory if needed)
 - Download the latest gcc tarball (https://ftp.fu-berlin.de/unix/languages/gcc/releases/gcc-15.2.0/)
 - Extract the gcc tarball to `~/sw/`
